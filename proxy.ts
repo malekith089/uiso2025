@@ -2,7 +2,7 @@
 import { updateSession } from "@/lib/supabase/middleware"
 import type { NextRequest } from "next/server"
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // HANYA jalankan middleware untuk route yang benar-benar perlu
   const pathname = request.nextUrl.pathname
   
