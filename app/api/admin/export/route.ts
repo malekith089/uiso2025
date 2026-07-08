@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
-import * as XLSX from "xlsx"
+import * as XLSX from "xlsx-js-style"
 
 // Fungsi bantuan untuk mendapatkan nilai properti secara aman, menghindari error
 const get = (obj: any, path: string, defaultValue: any = "-") => {
@@ -45,8 +45,9 @@ export async function POST(request: NextRequest) {
       }))
 
       const workbook = XLSX.utils.book_new()
-      const main_sheet = XLSX.utils.json_to_sheet(worksheet_data, { header: main_headers })
-      XLSX.utils.book_append_sheet(workbook, main_sheet, "Pendaftaran Utama")
+      const mainSheet = XLSX.utils.json_to_sheet(worksheet_data, { header: main_headers })
+      mainSheet["!cols"] = main_headers.map((h) => ({ wch: Math.max(14, h.length + 2) }))
+      XLSX.utils.book_append_sheet(workbook, mainSheet, "Pendaftaran Utama")
 
       if (includeTeamMembers) {
         const team_headers = ["Nama Ketua", "Kompetisi", "Nama Anggota", "Email Anggota", "No. HP Anggota", "NISN/NIM Anggota", "Sekolah Anggota"]
@@ -68,8 +69,9 @@ export async function POST(request: NextRequest) {
         })
 
         if (team_data.length > 0) {
-          const team_sheet = XLSX.utils.json_to_sheet(team_data, { header: team_headers })
-          XLSX.utils.book_append_sheet(workbook, team_sheet, "Data Anggota Tim")
+          const teamSheet = XLSX.utils.json_to_sheet(team_data, { header: team_headers })
+          teamSheet["!cols"] = team_headers.map((h) => ({ wch: Math.max(14, h.length + 2) }))
+          XLSX.utils.book_append_sheet(workbook, teamSheet, "Data Anggota Tim")
         }
       }
 

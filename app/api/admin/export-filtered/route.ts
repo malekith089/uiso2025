@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
 import { type NextRequest, NextResponse } from "next/server"
-import * as XLSX from "xlsx"
+import * as XLSX from "xlsx-js-style"
 
 // helper aman ambil properti nested
 const get = (obj: any, path: string, defaultValue: any = "-") => {
@@ -17,6 +17,12 @@ const formatLocalDate = (v: any) => {
   } catch {
     return "-"
   }
+}
+
+const writeRows = (worksheet: any, headers: string[], rows: Record<string, any>[]) => {
+  XLSX.utils.sheet_add_aoa(worksheet, [headers])
+  XLSX.utils.sheet_add_json(worksheet, rows, { origin: "A2", skipHeader: true })
+  worksheet["!cols"] = headers.map((header) => ({ wch: Math.max(14, header.length + 2) }))
 }
 
 export async function POST(request: NextRequest) {
@@ -188,7 +194,7 @@ export async function POST(request: NextRequest) {
 
     // === OUTPUT (XLSX / CSV) ===
     if (format === "xlsx") {
-      const wb = XLSX.utils.book_new()
+      const workbook = XLSX.utils.book_new()
 
       // --- Sheet Ringkasan Filter ---
       const filterSheetData = [
@@ -204,7 +210,7 @@ export async function POST(request: NextRequest) {
       ]
       const filterSheet = XLSX.utils.aoa_to_sheet(filterSheetData)
       filterSheet["!cols"] = [{ wch: 20 }, { wch: 40 }]
-      XLSX.utils.book_append_sheet(wb, filterSheet, "Ringkasan Filter")
+      XLSX.utils.book_append_sheet(workbook, filterSheet, "Ringkasan Filter")
 
       // --- Sheet Utama ---
       const main_headers = [
@@ -256,10 +262,8 @@ export async function POST(request: NextRequest) {
       })
 
       const mainSheet = XLSX.utils.json_to_sheet([])
-      XLSX.utils.sheet_add_aoa(mainSheet, [main_headers])
-      XLSX.utils.sheet_add_json(mainSheet, rows, { origin: "A2", skipHeader: true })
-      mainSheet["!cols"] = main_headers.map((h) => ({ wch: Math.max(14, h.length + 2) }))
-      XLSX.utils.book_append_sheet(wb, mainSheet, "Pendaftaran Utama")
+      writeRows(mainSheet, main_headers, rows)
+      XLSX.utils.book_append_sheet(workbook, mainSheet, "Pendaftaran Utama")
 
       // --- Sheet Anggota Tim ---
       if (includeTeamMembers) {
@@ -311,14 +315,12 @@ export async function POST(request: NextRequest) {
 
         if (teamRows.length > 0) {
           const teamSheet = XLSX.utils.json_to_sheet([])
-          XLSX.utils.sheet_add_aoa(teamSheet, [team_headers])
-          XLSX.utils.sheet_add_json(teamSheet, teamRows, { origin: "A2", skipHeader: true })
-          teamSheet["!cols"] = team_headers.map((h) => ({ wch: Math.max(14, h.length + 2) }))
-          XLSX.utils.book_append_sheet(wb, teamSheet, "Data Anggota Tim")
+          writeRows(teamSheet, team_headers, teamRows)
+          XLSX.utils.book_append_sheet(workbook, teamSheet, "Data Anggota Tim")
         }
       }
 
-      const buffer = XLSX.write(wb, { bookType: "xlsx", type: "buffer" })
+      const buffer = XLSX.write(workbook, { bookType: "xlsx", type: "buffer" })
       return new NextResponse(buffer, {
         headers: {
           "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

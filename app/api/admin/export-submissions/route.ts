@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { NextResponse } from "next/server"
-import * as XLSX from "xlsx"
+import * as XLSX from "xlsx-js-style"
 
 export const dynamic = "force-dynamic"
 
@@ -138,34 +138,34 @@ export async function GET() {
       return row
     })
 
-    // 5. Buat workbook
+    // 5. Buat workbook dan worksheet
     const workbook = XLSX.utils.book_new()
-    
-    // 6. Buat worksheet dari formattedData yang sudah lengkap strukturnya
-    const worksheet = XLSX.utils.json_to_sheet(formattedData)
 
-    // 7. Set column widths
-    const columnWidths = [
-      { wch: 30 }, // Nama Tim
-      { wch: 30 }, // Nama Ketua
-      { wch: 30 }, // Email Ketua
-      { wch: 30 }, // Asal Universitas
-      { wch: 20 }, // Waktu Submisi
-      { wch: 15 }, // Status Kelolosan
-      { wch: 50 }, // Link Berkas Penyisihan
-      { wch: 50 }, // Link Berkas Final
+    const headers = [
+      "Nama Tim",
+      "Nama Ketua",
+      "Email Ketua",
+      "Asal Universitas",
+      "Waktu Submisi",
+      "Status Kelolosan",
+      "Link Berkas Penyisihan",
+      "Link Berkas Final",
+      ...Array.from({ length: maxMembers }, (_, i) => `Anggota ${i + 1}`),
     ]
 
+    const worksheet = XLSX.utils.json_to_sheet([])
+    XLSX.utils.sheet_add_aoa(worksheet, [headers])
+    XLSX.utils.sheet_add_json(worksheet, formattedData, { origin: "A2", skipHeader: true })
+
+    const columnWidths = [30, 30, 30, 30, 20, 15, 50, 50]
     for (let i = 0; i < maxMembers; i++) {
-      columnWidths.push({ wch: 30 })
+      columnWidths.push(30)
     }
+    worksheet["!cols"] = columnWidths.map((wch) => ({ wch }))
 
-    worksheet["!cols"] = columnWidths
-
-    // 8. Append sheet ke workbook
     XLSX.utils.book_append_sheet(workbook, worksheet, "Submisi SCC")
 
-    // 9. Write ke buffer
+    // 6. Write ke buffer
     const buffer = XLSX.write(workbook, { bookType: "xlsx", type: "buffer" })
 
     // 10. Return response
