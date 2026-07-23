@@ -34,30 +34,34 @@ const config = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        // UISO 2026 Color Palette
+        "purple-dark": "#3A0674",
+        "purple": "#7C1997",
+        "pink": "#FD96FF",
+        "blue-light": "#81B2FE",
+        "blue-dark": "#5A6AE3",
+        "teal": "#49AAB0",
+        "beige": "#AD9F82",
+        "yellow": "#FFD04E",
+        "orange": "#FF8508",
+        "red": "#E21A25",
         primary: {
-          DEFAULT: "#758E4F", // Olive Green as primary
+          DEFAULT: "#FF8508", // Orange as primary CTA
           foreground: "#FFFFFF",
-          light: "#8FA663", // Lighter olive green
-          dark: "#5A6B3C", // Darker olive green
+          light: "#FFA03F",
+          dark: "#E07107",
         },
         secondary: {
-          DEFAULT: "#33658A", // Dark Blue as secondary accent
+          DEFAULT: "#7C1997", // Purple
           foreground: "#FFFFFF",
-          light: "#4A7BA7", // Lighter blue
+          light: "#9C3DB3",
+          dark: "#5C0877",
         },
         accent: {
-          DEFAULT: "#F6AE2D", // Yellow as accent
-          foreground: "#1a1a1a",
-          light: "#F8C555", // Lighter yellow
-          dark: "#E09A1A", // Darker yellow
-        },
-        tertiary: {
-          DEFAULT: "#86BBD8", // Light Blue as tertiary
-          foreground: "#1a1a1a",
-        },
-        warning: {
-          DEFAULT: "#F26419", // Bright Orange for warnings
+          DEFAULT: "#49AAB0", // Teal
           foreground: "#FFFFFF",
+          light: "#5CBFC5",
+          dark: "#3A8A8F",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
