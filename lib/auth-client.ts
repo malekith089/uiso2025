@@ -1,4 +1,16 @@
-import { createClient } from '@/lib/supabase/client'
+// Import only types, defer client creation to runtime
+let supabaseInstance: any = null
+
+function getSupabase() {
+  if (typeof window === 'undefined') {
+    throw new Error('Supabase client can only be used on the browser')
+  }
+  if (!supabaseInstance) {
+    const { createClient } = require('@/lib/supabase/client')
+    supabaseInstance = createClient()
+  }
+  return supabaseInstance
+}
 
 export interface UserProfile {
   id: string
@@ -29,7 +41,7 @@ function getBaseUrl(): string {
 
 // Client-side auth functions
 export function useSupabaseAuth() {
-  const supabase = createClient()
+  const supabase = getSupabase()
   
   const signIn = async (email: string, password: string) => {
     const { data, error } = await supabase.auth.signInWithPassword({

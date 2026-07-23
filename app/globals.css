@@ -4,39 +4,38 @@
 
 @layer base {
   :root {
-    /* Themeable Colors - Restored to Original Vibe */
+    /* UISO 2026 Color Palette - Fire & Water Theme */
     --background: 0 0% 100%; /* #ffffff */
-    --foreground: 222.2 84% 4.9%; /* #000000 */
+    --foreground: 0 0% 5%; /* #0d0d0d - near black */
 
-    --muted: 210 40% 98%; /* #e0e0e0 */
-    --muted-foreground: 215.4 16.3% 46.9%; /* #7f7f7f */
-    --muted-foreground-light: 160 14% 93% / 0.5; /* rgba(231, 236, 235, 0.5) */
-    --muted-foreground-dark: 160 14% 93% / 0.6; /* rgba(231, 236, 235, 0.6) */
+    --muted: 0 0% 95%; /* #f2f2f2 - light gray */
+    --muted-foreground: 0 0% 50%; /* #808080 - medium gray */
+    --muted-foreground-light: 0 0% 95% / 0.5; /* rgba(242, 242, 242, 0.5) */
+    --muted-foreground-dark: 0 0% 95% / 0.6; /* rgba(242, 242, 242, 0.6) */
 
     --card: 0 0% 100%; /* #ffffff */
-    --card-foreground: 222.2 84% 4.9%; /* #000000 */
+    --card-foreground: 0 0% 5%; /* #0d0d0d */
 
     --popover: 0 0% 100%; /* #ffffff */
-    --popover-foreground: 222.2 84% 4.9%; /* #000000 */
+    --popover-foreground: 0 0% 5%; /* #0d0d0d */
 
-    /* Primary Accent Colors */
-    --primary: 165 96% 71%; /* #78fcd6 */
-    --primary-foreground: 160 8% 6%; /* #0d0f0e */
-    --primary-dark: 160 100% 50%; /* #00ffb6 */
-    --primary-light: 160 48% 87%; /* New variable for lighter teal/green shades */
+    /* Primary: Fire Orange */
+    --primary: 9 100% 55%; /* #FF6B35 */
+    --primary-foreground: 0 0% 100%; /* #ffffff */
 
-    /* Secondary Accent Colors (for buttons, etc.) */
-    --secondary: 160 14% 93%; /* #e7eceb */
-    --secondary-foreground: 165 14% 8%; /* #141a18 */
+    /* Secondary: Water Blue */
+    --secondary: 208 100% 27%; /* #004E89 */
+    --secondary-foreground: 0 0% 100%; /* #ffffff */
 
-    --accent: 240 2% 25%; /* #3f3f42 */
-    --accent-foreground: 240 2% 96%; /* #f4f4f5 */
+    /* Accent: Golden Yellow */
+    --accent: 45 100% 52%; /* #FFC857 */
+    --accent-foreground: 0 0% 10%; /* #1a1a1a */
 
-    --border: 214.3 31.8% 91.4%; /* rgba(255, 255, 255, 0.08) */
-    --border-light: 210 17% 6% / 0.1; /* rgba(16,24,40,0.1) */
-    --border-dark: 210 17% 6% / 0.05; /* rgba(16,24,40,0.05) */
-    --input: 214.3 31.8% 91.4%; /* #e0e0e0 */
-    --ring: 222.2 84% 4.9%; /* #000000 */
+    --border: 0 0% 90%; /* #e6e6e6 */
+    --border-light: 0 0% 95% / 0.1; /* rgba(242, 242, 242, 0.1) */
+    --border-dark: 0 0% 0% / 0.05; /* rgba(0, 0, 0, 0.05) */
+    --input: 0 0% 95%; /* #f2f2f2 */
+    --ring: 9 100% 55%; /* #FF6B35 - fire orange ring */
 
     --radius: 0.5rem;
   }

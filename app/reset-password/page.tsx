@@ -1,5 +1,7 @@
 "use client"
 
+export const dynamic = "force-dynamic"
+
 import { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -13,7 +15,7 @@ import { createClient } from "@/lib/supabase/client"
 
 export default function ResetPasswordPage() {
   const router = useRouter()
-  const supabase = createClient()
+  const [supabase, setSupabase] = useState<ReturnType<typeof createClient> | null>(null)
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -26,15 +28,22 @@ export default function ResetPasswordPage() {
   const [isLinkInvalid, setIsLinkInvalid] = useState(false) // State baru untuk link expired/invalid
   const [validationMessage, setValidationMessage] = useState("Memvalidasi link...");
 
+  // Initialize supabase on mount to avoid build-time initialization
+  useEffect(() => {
+    setSupabase(createClient())
+  }, [])
+
   const checkSession = useCallback(async () => {
+    if (!supabase) return
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
       setIsSessionReady(true);
     }
-  }, [supabase.auth]);
+  }, [supabase]);
 
 
   useEffect(() => {
+    if (!supabase) return
     // Cek jika URL hash mengandung pesan error dari Supabase (misal, token expired)
     const hash = window.location.hash;
     if (hash.includes('error=') && hash.includes('error_description=')) {
@@ -46,6 +55,8 @@ export default function ResetPasswordPage() {
     }
     
     checkSession();
+
+    if (!supabase) return
 
     const {
       data: { subscription },
@@ -75,7 +86,7 @@ export default function ResetPasswordPage() {
   // -- PERUBAHAN DI SINI --
   // useEffect baru untuk menangani logika setelah sukses
   useEffect(() => {
-    if (isSuccess) {
+    if (isSuccess && supabase) {
       // 1. Langsung sign out untuk menghapus sesi otomatis dari Supabase
       supabase.auth.signOut();
 
@@ -101,6 +112,12 @@ export default function ResetPasswordPage() {
     }
     setIsLoading(true)
     setError(null)
+
+    if (!supabase) {
+      setError("Sistem belum siap. Silakan refresh halaman.")
+      setIsLoading(false)
+      return
+    }
 
     const { error } = await supabase.auth.updateUser({ password })
 

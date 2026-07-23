@@ -9,10 +9,15 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryProvider } from "@/lib/providers/query-provider"
 
 export const metadata: Metadata = {
-  title: "UISO 2025",
-  description: "UI Science Olympiad 2025",
+  title: "UISO 2026 - UI Science Olympiad",
+  description: "UI Science Olympiad 2026 - Unleash Your Science Potential",
   icons: {
     icon: "/images/uiso-logo.webp",
+  },
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
   },
 }
 
@@ -45,6 +50,7 @@ export default function RootLayout({
   return (
     // Gabungkan semua variabel font ke dalam tag <html>
     <html lang="en" className={cn(
+        "bg-background",
         fontPoppins.variable, 
         fontAdelia.variable, 
         fontSoopafresh.variable

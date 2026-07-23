@@ -34,30 +34,46 @@ const config = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        // UISO 2026 Color Palette: Fire (Orange/Red) & Water (Blue) Theme
         primary: {
-          DEFAULT: "#758E4F", // Olive Green as primary
+          DEFAULT: "#FF6B35", // Fire Orange - primary action
           foreground: "#FFFFFF",
-          light: "#8FA663", // Lighter olive green
-          dark: "#5A6B3C", // Darker olive green
+          light: "#FF8A5B", // Lighter fire orange
+          dark: "#E55A24", // Darker fire orange
         },
         secondary: {
-          DEFAULT: "#33658A", // Dark Blue as secondary accent
+          DEFAULT: "#004E89", // Water Blue - secondary accent
           foreground: "#FFFFFF",
-          light: "#4A7BA7", // Lighter blue
+          light: "#1E7CB7", // Lighter water blue
+          dark: "#003A66", // Darker water blue
         },
         accent: {
-          DEFAULT: "#F6AE2D", // Yellow as accent
+          DEFAULT: "#FFC857", // Golden Yellow - accent
           foreground: "#1a1a1a",
-          light: "#F8C555", // Lighter yellow
-          dark: "#E09A1A", // Darker yellow
+          light: "#FFD87A", // Lighter yellow
+          dark: "#E8B63B", // Darker yellow
         },
-        tertiary: {
-          DEFAULT: "#86BBD8", // Light Blue as tertiary
-          foreground: "#1a1a1a",
+        fire: {
+          DEFAULT: "#FF6B35", // Fire element
+          light: "#FF8A5B",
+          dark: "#E55A24",
         },
-        warning: {
-          DEFAULT: "#F26419", // Bright Orange for warnings
-          foreground: "#FFFFFF",
+        water: {
+          DEFAULT: "#6B9BD1", // Water element
+          light: "#A3C4F3",
+          dark: "#2E5984",
+        },
+        neutral: {
+          50: "#FAFAFA",
+          100: "#F5F5F5",
+          200: "#E7E7E7",
+          300: "#D1D1D1",
+          400: "#A8A8A8",
+          500: "#808080",
+          600: "#616161",
+          700: "#424242",
+          800: "#242424",
+          900: "#0A0A0A",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",

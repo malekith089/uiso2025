@@ -1,5 +1,7 @@
 "use client"
 
+export const dynamic = "force-dynamic"
+
 import type React from "react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -12,7 +14,6 @@ import Image from "next/image"
 import { createClient } from "@/lib/supabase/client"
 
 export default function ForgotPasswordPage() {
-  const supabase = createClient()
   const [email, setEmail] = useState("")
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -23,15 +24,20 @@ export default function ForgotPasswordPage() {
     setIsLoading(true)
     setError(null)
 
-    // Langsung memanggil fungsi reset password dari Supabase
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    })
+    try {
+      const supabase = createClient()
+      // Langsung memanggil fungsi reset password dari Supabase
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      })
 
-    if (error) {
-      setError(error.message || "Gagal mengirim email reset password")
-    } else {
-      setIsSubmitted(true)
+      if (error) {
+        setError(error.message || "Gagal mengirim email reset password")
+      } else {
+        setIsSubmitted(true)
+      }
+    } catch (err) {
+      setError("Terjadi kesalahan. Silakan coba lagi.")
     }
     setIsLoading(false)
   }
