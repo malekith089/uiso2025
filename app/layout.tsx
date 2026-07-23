@@ -9,8 +9,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryProvider } from "@/lib/providers/query-provider"
 
 export const metadata: Metadata = {
-  title: "UISO 2026 - UI Science Olympiad",
-  description: "Universitas Indonesia Science Olympiad 2026 - National-level Science Competition",
+  title: "UISO 2025",
+  description: "UI Science Olympiad 2025",
   icons: {
     icon: "/images/uiso-logo.webp",
   },

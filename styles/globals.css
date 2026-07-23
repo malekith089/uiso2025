@@ -80,18 +80,6 @@
   }
 }
 
-@layer components {
-  .gradient-text {
-    @apply bg-gradient-to-r from-purple-dark via-pink to-blue-light bg-clip-text text-transparent;
-  }
-  .btn-primary {
-    @apply bg-orange hover:bg-orange/90 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300;
-  }
-  .btn-secondary {
-    @apply border-2 border-purple text-purple hover:bg-purple/10 font-semibold px-6 py-3 rounded-lg transition-all duration-300;
-  }
-}
-
 @layer base {
   * {
     @apply border-border;
