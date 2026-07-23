@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface Testimonial {
@@ -44,6 +44,17 @@ export default function TestimonialCarousel() {
   ]
 
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [itemsToShow, setItemsToShow] = useState(3)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setItemsToShow(window.innerWidth < 768 ? 1 : 3)
+    }
+
+    handleResize()
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [])
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length)
@@ -54,7 +65,6 @@ export default function TestimonialCarousel() {
   }
 
   const getVisibleTestimonials = () => {
-    const itemsToShow = window.innerWidth < 768 ? 1 : 3
     const items = []
     for (let i = 0; i < itemsToShow; i++) {
       items.push(testimonials[(currentIndex + i) % testimonials.length])

@@ -34,8 +34,14 @@ export default function LoginPage() {
     setIsLoading(true)
     setError(null)
 
+    if (!auth) {
+      setError("Sistem belum siap. Silakan refresh halaman.")
+      setIsLoading(false)
+      return
+    }
+
     try {
-      const { data, error } = await signIn(formData.email, formData.password)
+      const { data, error } = await auth.signIn(formData.email, formData.password)
 
       if (error) {
         setError("Email atau password salah")
@@ -44,7 +50,7 @@ export default function LoginPage() {
 
       if (data.user) {
         // Check user role to determine redirect
-        const profile = await getUserProfile()
+        const profile = await auth.getUserProfile()
         if (profile?.role === 'admin') {
           router.push('/admin')
         } else {

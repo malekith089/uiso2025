@@ -11,11 +11,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ArrowLeft, Eye, EyeOff, CheckCircle, Loader2, AlertTriangle } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import { createClient } from "@/lib/supabase/client"
 
 export default function ResetPasswordPage() {
   const router = useRouter()
-  const [supabase, setSupabase] = useState<ReturnType<typeof createClient> | null>(null)
+  const [supabase, setSupabase] = useState<any>(null)
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -30,33 +29,32 @@ export default function ResetPasswordPage() {
 
   // Initialize supabase on mount to avoid build-time initialization
   useEffect(() => {
+    const { createClient } = require("@/lib/supabase/client")
     setSupabase(createClient())
   }, [])
 
-  const checkSession = useCallback(async () => {
-    if (!supabase) return
-    const { data: { session } } = await supabase.auth.getSession();
-    if (session) {
-      setIsSessionReady(true);
-    }
-  }, [supabase]);
-
-
+  // Check session and validate link when supabase is ready
   useEffect(() => {
     if (!supabase) return
-    // Cek jika URL hash mengandung pesan error dari Supabase (misal, token expired)
-    const hash = window.location.hash;
-    if (hash.includes('error=') && hash.includes('error_description=')) {
-        const params = new URLSearchParams(hash.substring(1)); // hapus #
-        const errorDescription = params.get('error_description');
-        setValidationMessage(errorDescription || "Link tidak valid atau telah kedaluwarsa.");
-        setIsLinkInvalid(true);
-        return; // Hentikan proses lebih lanjut
-    }
-    
-    checkSession();
 
-    if (!supabase) return
+    const checkAndSetupAuth = async () => {
+      // Cek jika URL hash mengandung pesan error dari Supabase (misal, token expired)
+      const hash = window.location.hash;
+      if (hash.includes('error=') && hash.includes('error_description=')) {
+          const params = new URLSearchParams(hash.substring(1)); // hapus #
+          const errorDescription = params.get('error_description');
+          setValidationMessage(errorDescription || "Link tidak valid atau telah kedaluwarsa.");
+          setIsLinkInvalid(true);
+          return; // Hentikan proses lebih lanjut
+      }
+      
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        setIsSessionReady(true);
+      }
+    }
+
+    checkAndSetupAuth();
 
     const {
       data: { subscription },
@@ -81,14 +79,14 @@ export default function ResetPasswordPage() {
       subscription.unsubscribe()
       clearTimeout(timer);
     }
-  }, [supabase.auth, isSessionReady, checkSession])
+  }, [supabase, isSessionReady])
 
   // -- PERUBAHAN DI SINI --
   // useEffect baru untuk menangani logika setelah sukses
   useEffect(() => {
     if (isSuccess && supabase) {
       // 1. Langsung sign out untuk menghapus sesi otomatis dari Supabase
-      supabase.auth.signOut();
+      supabase?.auth?.signOut();
 
       // 2. Arahkan ke halaman login setelah 3 detik
       const timer = setTimeout(() => {
@@ -98,7 +96,7 @@ export default function ResetPasswordPage() {
       // 3. Cleanup timer jika komponen di-unmount
       return () => clearTimeout(timer);
     }
-  }, [isSuccess, router, supabase.auth]);
+  }, [isSuccess, router, supabase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
